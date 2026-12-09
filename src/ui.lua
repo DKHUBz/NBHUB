@@ -75,7 +75,26 @@ function UI.build(Core)
     }, quickGui)
     corner(quickToggle, 12)
     stroke(quickToggle, C.glow, 2, 0.05)
-    quickToggle.MouseButton1Click:Connect(function() gui.Enabled = not gui.Enabled end)
+    local qDragging, qMoved, qStart, qPos = false, false, nil, nil
+    Core.track(quickToggle.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+            qDragging, qMoved, qStart, qPos = true, false, i.Position, quickToggle.Position
+        end
+    end))
+    Core.track(UIS.InputChanged:Connect(function(i)
+        if qDragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+            local d = i.Position - qStart
+            if d.Magnitude > 4 then qMoved = true end
+            quickToggle.Position = UDim2.new(qPos.X.Scale, qPos.X.Offset + d.X, qPos.Y.Scale, qPos.Y.Offset + d.Y)
+        end
+    end))
+    Core.track(UIS.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then qDragging = false end
+    end))
+    quickToggle.MouseButton1Click:Connect(function()
+        if not qMoved then gui.Enabled = not gui.Enabled end
+        qMoved = false
+    end)
 
     local halo = new("Frame", {
         Name = "PurpleGlow", Size = UDim2.fromOffset(648, 438),
@@ -92,17 +111,39 @@ function UI.build(Core)
     }, gui)
     corner(root, 10)
     stroke(root, C.accent, 2, 0.04)
+    new("UIGradient", {
+        Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(9, 8, 14)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 10, 31)),
+        }),
+        Rotation = 115,
+    }, root)
 
     local header = new("Frame", { Name = "Header", Size = UDim2.new(1, 0, 0, 56), BackgroundTransparency = 1 }, root)
+    new("Frame", {
+        Name = "HeaderLine", BackgroundColor3 = C.glow, BorderSizePixel = 0,
+        Size = UDim2.new(1, -24, 0, 1), Position = UDim2.new(0, 12, 1, -1),
+    }, header)
+    local logoWrap = new("Frame", {
+        Name = "Logo", BackgroundColor3 = C.panel, BorderSizePixel = 0,
+        Size = UDim2.fromOffset(36, 36), Position = UDim2.fromOffset(12, 10),
+    }, header)
+    corner(logoWrap, 10)
+    stroke(logoWrap, C.glow, 1.5, 0.1)
+    new("ImageLabel", {
+        Name = "LogoImage", Image = "rbxassetid://137991933013870", ImageColor3 = C.text,
+        BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
+        Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
+    }, logoWrap)
     new("TextLabel", {
-        Text = "Blox Fruits Script", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
+        Text = "ScriptBloxFruit", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -120, 0, 22), Position = UDim2.fromOffset(16, 10),
+        Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(58, 10),
     }, header)
     new("TextLabel", {
-        Text = "OpenSource  •  PURPLE EDITION", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
+        Text = "คนไทย  •  Create By DKHUB", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -120, 0, 16), Position = UDim2.fromOffset(16, 32),
+        Size = UDim2.new(1, -160, 0, 16), Position = UDim2.fromOffset(58, 32),
     }, header)
 
     local toggleIcon = new("ImageButton", {

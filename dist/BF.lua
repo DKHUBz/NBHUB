@@ -257,7 +257,26 @@ function UI.build(Core)
     }, quickGui)
     corner(quickToggle, 12)
     stroke(quickToggle, C.glow, 2, 0.05)
-    quickToggle.MouseButton1Click:Connect(function() gui.Enabled = not gui.Enabled end)
+    local qDragging, qMoved, qStart, qPos = false, false, nil, nil
+    Core.track(quickToggle.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+            qDragging, qMoved, qStart, qPos = true, false, i.Position, quickToggle.Position
+        end
+    end))
+    Core.track(UIS.InputChanged:Connect(function(i)
+        if qDragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+            local d = i.Position - qStart
+            if d.Magnitude > 4 then qMoved = true end
+            quickToggle.Position = UDim2.new(qPos.X.Scale, qPos.X.Offset + d.X, qPos.Y.Scale, qPos.Y.Offset + d.Y)
+        end
+    end))
+    Core.track(UIS.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then qDragging = false end
+    end))
+    quickToggle.MouseButton1Click:Connect(function()
+        if not qMoved then gui.Enabled = not gui.Enabled end
+        qMoved = false
+    end)
 
     local halo = new("Frame", {
         Name = "PurpleGlow", Size = UDim2.fromOffset(648, 438),
@@ -274,17 +293,39 @@ function UI.build(Core)
     }, gui)
     corner(root, 10)
     stroke(root, C.accent, 2, 0.04)
+    new("UIGradient", {
+        Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(9, 8, 14)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 10, 31)),
+        }),
+        Rotation = 115,
+    }, root)
 
     local header = new("Frame", { Name = "Header", Size = UDim2.new(1, 0, 0, 56), BackgroundTransparency = 1 }, root)
+    new("Frame", {
+        Name = "HeaderLine", BackgroundColor3 = C.glow, BorderSizePixel = 0,
+        Size = UDim2.new(1, -24, 0, 1), Position = UDim2.new(0, 12, 1, -1),
+    }, header)
+    local logoWrap = new("Frame", {
+        Name = "Logo", BackgroundColor3 = C.panel, BorderSizePixel = 0,
+        Size = UDim2.fromOffset(36, 36), Position = UDim2.fromOffset(12, 10),
+    }, header)
+    corner(logoWrap, 10)
+    stroke(logoWrap, C.glow, 1.5, 0.1)
+    new("ImageLabel", {
+        Name = "LogoImage", Image = "rbxassetid://137991933013870", ImageColor3 = C.text,
+        BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
+        Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
+    }, logoWrap)
     new("TextLabel", {
-        Text = "Blox Fruits Script", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
+        Text = "ScriptBloxFruit", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -120, 0, 22), Position = UDim2.fromOffset(16, 10),
+        Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(58, 10),
     }, header)
     new("TextLabel", {
-        Text = "OpenSource  •  PURPLE EDITION", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
+        Text = "คนไทย  •  Create By DKHUB", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -120, 0, 16), Position = UDim2.fromOffset(16, 32),
+        Size = UDim2.new(1, -160, 0, 16), Position = UDim2.fromOffset(58, 32),
     }, header)
 
     local toggleIcon = new("ImageButton", {
@@ -960,7 +1001,7 @@ M.config = {
     targetPlayers = true, playerRange = 60,
     fast = false,
     auraRange = 60, losCheck = true,
-    aimSmooth = 0.15,
+    aimSmooth = 0.15, aimTarget = "Players", aimRange = 200,
     clickInterval = 0.25,
     keys = { Z = true, X = true, C = false, V = false, F = false },
     followDist = 6, attack1v1 = false,
@@ -1123,6 +1164,24 @@ function M.nearestPlayer(range)
         end
     end
     return best
+end
+
+function M.aimTarget()
+    local h = M.hrp()
+    if not h then return end
+    local mode = M.config.aimTarget or "Players"
+    local player = (mode == "Mobs") and nil or M.nearestPlayer(M.config.aimRange)
+    local mob = (mode == "Players") and nil or M.nearest(M.config.aimRange)
+    if mode == "Players" then return player end
+    if mode == "Mobs" then return mob end
+    if player and mob then
+        local pp = player:FindFirstChild("HumanoidRootPart")
+        local mp = mob:FindFirstChild("HumanoidRootPart") or mob.PrimaryPart
+        if pp and mp then
+            return (pp.Position - h.Position).Magnitude <= (mp.Position - h.Position).Magnitude and player or mob
+        end
+    end
+    return player or mob
 end
 
 function M.attackOnce(enemy)
@@ -1375,8 +1434,8 @@ function M.init(Core, UI)
         local cam = workspace.CurrentCamera
         if not cam then return end
         if M.config.aim then
-            local ch = M.nearestPlayer()
-            local ph = ch and ch:FindFirstChild("HumanoidRootPart")
+            local ch = M.aimTarget()
+            local ph = ch and (ch:FindFirstChild("Head") or ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
             if ph then
                 cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(cam.CFrame.Position, ph.Position), M.config.aimSmooth)
             end
@@ -1404,7 +1463,9 @@ function M.init(Core, UI)
     UI.toggle(page, "Line of sight", "Only hit visible targets", M.config.losCheck, function(s) M.config.losCheck = s end)
 
     UI.section(page, "AIMBOT")
-    UI.toggle(page, "Aimbot", "Lock camera on the nearest player", false, function(s) M.config.aim = s end)
+    UI.toggle(page, "Aimbot", "Lock camera on the selected target", false, function(s) M.config.aim = s end)
+    UI.dropdown(page, "Aimbot target", "Choose what the camera follows", { "Players", "Mobs", "Nearest" }, function(s) M.config.aimTarget = s end)
+    UI.slider(page, "Aimbot range", "Maximum target distance", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
     UI.slider(page, "Smoothness", "Lower = smoother", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
 
     UI.section(page, "AUTO SKILLS")

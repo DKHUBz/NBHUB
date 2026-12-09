@@ -12,7 +12,7 @@ M.config = {
     targetPlayers = true, playerRange = 60,
     fast = false,
     auraRange = 60, losCheck = true,
-    aimSmooth = 0.15,
+    aimSmooth = 0.15, aimTarget = "Players", aimRange = 200,
     clickInterval = 0.25,
     keys = { Z = true, X = true, C = false, V = false, F = false },
     followDist = 6, attack1v1 = false,
@@ -175,6 +175,24 @@ function M.nearestPlayer(range)
         end
     end
     return best
+end
+
+function M.aimTarget()
+    local h = M.hrp()
+    if not h then return end
+    local mode = M.config.aimTarget or "Players"
+    local player = (mode == "Mobs") and nil or M.nearestPlayer(M.config.aimRange)
+    local mob = (mode == "Players") and nil or M.nearest(M.config.aimRange)
+    if mode == "Players" then return player end
+    if mode == "Mobs" then return mob end
+    if player and mob then
+        local pp = player:FindFirstChild("HumanoidRootPart")
+        local mp = mob:FindFirstChild("HumanoidRootPart") or mob.PrimaryPart
+        if pp and mp then
+            return (pp.Position - h.Position).Magnitude <= (mp.Position - h.Position).Magnitude and player or mob
+        end
+    end
+    return player or mob
 end
 
 function M.attackOnce(enemy)
@@ -427,8 +445,8 @@ function M.init(Core, UI)
         local cam = workspace.CurrentCamera
         if not cam then return end
         if M.config.aim then
-            local ch = M.nearestPlayer()
-            local ph = ch and ch:FindFirstChild("HumanoidRootPart")
+            local ch = M.aimTarget()
+            local ph = ch and (ch:FindFirstChild("Head") or ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
             if ph then
                 cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(cam.CFrame.Position, ph.Position), M.config.aimSmooth)
             end
@@ -456,7 +474,9 @@ function M.init(Core, UI)
     UI.toggle(page, "Line of sight", "Only hit visible targets", M.config.losCheck, function(s) M.config.losCheck = s end)
 
     UI.section(page, "AIMBOT")
-    UI.toggle(page, "Aimbot", "Lock camera on the nearest player", false, function(s) M.config.aim = s end)
+    UI.toggle(page, "Aimbot", "Lock camera on the selected target", false, function(s) M.config.aim = s end)
+    UI.dropdown(page, "Aimbot target", "Choose what the camera follows", { "Players", "Mobs", "Nearest" }, function(s) M.config.aimTarget = s end)
+    UI.slider(page, "Aimbot range", "Maximum target distance", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
     UI.slider(page, "Smoothness", "Lower = smoother", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
 
     UI.section(page, "AUTO SKILLS")
