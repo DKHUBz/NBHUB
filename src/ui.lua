@@ -33,7 +33,8 @@ local C = {
     dim    = Color3.fromRGB(181, 160, 205),
 }
 local TOGGLE_KEY = Enum.KeyCode.RightShift
-local TOGGLE_ICON = "rbxassetid://137991933013870"
+local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
+local TOGGLE_ICON_DIRECT = "rbxassetid://137991933013870"
 
 local function new(class, props, parent)
     local o = Instance.new(class)
@@ -131,12 +132,17 @@ function UI.build(Core)
     corner(logoWrap, 10)
     stroke(logoWrap, C.glow, 1.5, 0.1)
     new("ImageLabel", {
-        Name = "LogoImage", Image = "rbxassetid://137991933013870", ImageColor3 = C.text,
+        Name = "LogoImage", Image = TOGGLE_ICON, ImageColor3 = C.text,
+        BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
+        Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
+    }, logoWrap)
+    new("ImageLabel", {
+        Name = "LogoImageDirect", Image = TOGGLE_ICON_DIRECT, ImageColor3 = C.text,
         BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
         Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
     }, logoWrap)
     new("TextLabel", {
-        Text = "ScriptBloxFruit", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
+        Text = "NBHUB", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(58, 10),
     }, header)
