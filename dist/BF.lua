@@ -200,7 +200,7 @@ end
 
 -- tag can list several seas ("Sea2,Sea3"); no tag = shown in every sea.
 local function seaMatches(tag, sea)
-    if not tag then return true end
+    if not tag or tag == "" then return true end
     return tag == sea or (tag:find(sea, 1, true) ~= nil)
 end
 
@@ -219,7 +219,7 @@ local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
 local TOGGLE_ICON_DIRECT = "rbxassetid://137991933013870"
 local TAB_LABELS = {
     Info = "ข้อมูล", Farm = "ฟาร์ม", ["Farm 2"] = "ฟาร์ม 2", ["Farm 3"] = "ฟาร์ม 3",
-    PVP = "ต่อสู้", Teleport = "วาร์ป", Sea = "เดินทางข้ามทะเล", Fruit = "ผลไม้",
+    PVP = "ต่อสู้ (PVP)", Teleport = "วาร์ป", Sea = "เดินทางข้ามทะเล", Fruit = "ผลไม้",
     Shop = "ร้านค้า", ["Shop 2"] = "ร้านค้า 2", ["Shop 3"] = "ร้านค้า 3",
     ["Raids/Events"] = "เรด / อีเวนต์", Extras = "พิเศษ", Player = "ผู้เล่น",
     Config = "ตั้งค่า", Logs = "บันทึก",
