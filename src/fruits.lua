@@ -1,4 +1,4 @@
--- Fruits: devil-fruit finder/teleport + gacha rolls.
+-- ผลไม้s: devil-fruit finder/teleport + gacha rolls.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local LP = Players.LocalPlayer
@@ -27,7 +27,7 @@ local function commF() local r = RS:FindFirstChild("Remotes"); return r and r:Fi
 function M.getStock()
     local c = commF()
     if not c then return {} end
-    local ok, map = pcall(function() return c:InvokeServer("GetFruits", false) end)
+    local ok, map = pcall(function() return c:InvokeServer("Getผลไม้s", false) end)
     return (ok and type(map) == "table") and map or {}
 end
 
@@ -40,8 +40,8 @@ end
 function M.buy(name)
     local c = commF()
     if not (c and name) then return end
-    local ok, res = pcall(function() return c:InvokeServer("PurchaseRawFruit", name, false) end)
-    if M._core then M._core.info("PurchaseRawFruit", name, "ok=" .. tostring(ok), "res=" .. tostring(res)) end
+    local ok, res = pcall(function() return c:InvokeServer("PurchaseRawผลไม้", name, false) end)
+    if M._core then M._core.info("PurchaseRawผลไม้", name, "ok=" .. tostring(ok), "res=" .. tostring(res)) end
     return res
 end
 
@@ -54,7 +54,7 @@ function M.setSnipe(on)
                 for _, v in pairs(M.getStock()) do
                     if type(v) == "table" and v.OnSale and v.ColorName == M.selectedFruit then
                         M.buy(v.ColorName)
-                        if M._ui then M._ui.notify("Sniped: " .. v.ColorName) end
+                        if M._ui then M._ui.notify("ซื้อสำเร็จ: " .. v.ColorName) end
                     end
                 end
             end
@@ -75,8 +75,8 @@ function M.storeHeld()
             if t:IsA("Tool") then
                 local orig = t:GetAttribute("OriginalName")
                 if orig and tostring(orig):find("-") then
-                    pcall(function() c:InvokeServer("StoreFruit", orig, t) end)
-                    if M._core then M._core.info("StoreFruit", orig) end
+                    pcall(function() c:InvokeServer("Storeผลไม้", orig, t) end)
+                    if M._core then M._core.info("Storeผลไม้", orig) end
                 end
             end
         end
@@ -93,7 +93,7 @@ end
 
 local function dealerName()
     local info = M._core and M._core.modules.info
-    return (info and info.sea == "Sea2") and "AdvancedFruitDealer" or "FruitDealer"
+    return (info and info.sea == "Sea2") and "Advancedผลไม้Dealer" or "ผลไม้Dealer"
 end
 
 function M.openDealer()
@@ -101,7 +101,7 @@ function M.openDealer()
         require(RS.Controllers.UI.FruitShop):Open(dealerName())
     end)
     if not ok and M._core then M._core.warn("openDealer failed:", tostring(err)) end
-    if not ok and M._ui then M._ui.notify("Dealer menu unavailable") end
+    if not ok and M._ui then M._ui.notify("ไม่สามารถเปิดเมนูร้านค้าได้") end
 end
 
 function M.awakenAll()
@@ -113,7 +113,7 @@ function M.awakenAll()
         if ok and v == 1 then bought = bought + 1 else break end
         task.wait(0.25)
     end
-    if M._ui then M._ui.notify(bought > 0 and ("Awakened " .. bought .. " ability(ies)") or "Nothing to awaken (need fragments / equipped fruit)") end
+    if M._ui then M._ui.notify(bought > 0 and ("ปลุกพลังแล้ว " .. bought .. " สกิล") or "ไม่มีสิ่งให้ปลุกพลัง (ต้องมี Fragments และผลไม้ที่ถือ)") end
     if M._core then M._core.info("Awaken all", "count=" .. bought) end
 end
 
@@ -121,7 +121,7 @@ function M.openAwakening()
     local c = commF()
     if c then pcall(function() c:InvokeServer("AwakeningChanger", "Check") end) end
     local ok = pcall(function() require(RS.Controllers.UI.Awakening):Open() end)
-    if M._ui then M._ui.notify(ok and "Awakening menu opened" or "Awaken needs a raid (see logs)") end
+    if M._ui then M._ui.notify(ok and "เปิดเมนูปลุกพลังแล้ว" or "การปลุกพลังต้องทำเรดก่อน (ดูบันทึก)") end
     if M._core then M._core.info("Awakening", "open ok=" .. tostring(ok)) end
 end
 
@@ -149,7 +149,7 @@ function M.setRandom(on)
     M._core.spawn(function()
         while M._random do
             local ok, p = pcall(M.rollGacha)
-            if M._ui then M._ui.notify("Fruit gacha roll") end
+            if M._ui then M._ui.notify("กำลังสุ่มกาชาผลไม้") end
             local cd = M.config.randomCooldown
             if ok and p then
                 for i = 2, p.n do
@@ -157,11 +157,11 @@ function M.setRandom(on)
                 end
             end
             while M._random and cd > 0 do
-                M._setStatus(("Gacha: next roll in %ds"):format(cd))
+                M._setStatus(("กาชา: สุ่มครั้งถัดไปใน %d วินาที"):format(cd))
                 task.wait(1); cd = cd - 1
             end
         end
-        M._setStatus("Gacha: off")
+        M._setStatus("กาชา: ปิด")
     end)
 end
 
@@ -284,7 +284,7 @@ function M.setChestFarm(on)
                 local pending = {}
                 for _, ch in ipairs(M.chests()) do if not M._collected[ch.model] then pending[#pending + 1] = ch end end
                 if #pending == 0 then
-                    if M._ui then M._ui.notify("No chest to collect") end
+                    if M._ui then M._ui.notify("ไม่มีหีบให้เก็บ") end
                     M._collected = {}; task.wait(3)
                 else
                     table.sort(pending, function(a, b) return (a.pos - h.Position).Magnitude < (b.pos - h.Position).Magnitude end)
@@ -336,28 +336,28 @@ end
 function M.init(Core, UI)
     M._core, M._ui = Core, UI
 
-    local fp = UI.page("Fruit")
-    UI.toggle(fp, "Fruit ESP", "Highlight fruits on the ground", false, function(s) M.setFruitESP(s) end)
-    UI.toggle(fp, "Grab Fruit", "Pick up the nearest ground fruit", false, function(s) M.setCollect(s) end)
-    UI.toggle(fp, "Fruit Store", "Auto-store fruits in your bar", false, function(s) M.setStore(s) end)
+    local fp = UI.page("ผลไม้")
+    UI.toggle(fp, "ESP ผลไม้", "แสดงผลไม้ที่อยู่บนพื้น", false, function(s) M.setFruitESP(s) end)
+    UI.toggle(fp, "เก็บผลไม้", "เก็บผลไม้บนพื้นที่ใกล้ที่สุด", false, function(s) M.setCollect(s) end)
+    UI.toggle(fp, "เก็บผลไม้อัตโนมัติ", "เก็บผลไม้เข้ากระเป๋าอัตโนมัติ", false, function(s) M.setStore(s) end)
 
-    UI.section(fp, "DEALER")
+    UI.section(fp, "ร้านขายผลไม้")
     local names = M.fruitNames()
     if #names == 0 then names = { "(open dealer / retry)" } end
-    UI.dropdown(fp, "Fruit", "Fruit to snipe in the store", names, function(sel) M.selectedFruit = sel end)
-    UI.toggle(fp, "Fruit snipe", "Buy the selected fruit when on sale", false, function(s) M.setSnipe(s) end)
-    UI.toggle(fp, "Auto Random Fruit", "Roll the fruit gacha (Zioles) on cooldown", false, function(s) M.setRandom(s) end)
-    UI.button(fp, "Fruit stock", "Open the in-game dealer menu (sea-aware)", function() M.openDealer() end)
-    UI.button(fp, "Awaken all abilities", "Buy every awakening for your held fruit (uses fragments)", function() M.awakenAll() end)
-    UI.button(fp, "Awaken menu", "Open the awakening menu (full awaken needs a raid)", function() M.openAwakening() end)
-    local gStat = UI.section(fp, "Gacha: off")
+    UI.dropdown(fp, "ผลไม้", "ผลไม้ที่ต้องการซื้อเมื่อมีขาย", names, function(sel) M.selectedFruit = sel end)
+    UI.toggle(fp, "ซื้อผลไม้เป้าหมายอัตโนมัติ", "ซื้อผลไม้ที่เลือกเมื่อมีขาย", false, function(s) M.setSnipe(s) end)
+    UI.toggle(fp, "สุ่มผลไม้อัตโนมัติ", "สุ่มกาชาผลไม้กับ Zioles ตามคูลดาวน์", false, function(s) M.setRandom(s) end)
+    UI.button(fp, "สต็อกผลไม้", "เปิดเมนูร้านขายผลไม้ตามทะเล", function() M.openDealer() end)
+    UI.button(fp, "ปลุกพลังทุกสกิล", "ซื้อการปลุกพลังทั้งหมดของผลไม้ที่ถือ (ใช้ Fragments)", function() M.awakenAll() end)
+    UI.button(fp, "เมนูปลุกพลัง", "เปิดเมนูปลุกพลัง (การปลุกเต็มต้องทำเรด)", function() M.openAwakening() end)
+    local gStat = UI.section(fp, "กาชา: ปิด")
     local gLbl = gStat and gStat:FindFirstChildWhichIsA("TextLabel")
     function M._setStatus(t) if gLbl then gLbl.Text = t end end
 
     local mp = UI.page("Farm")
-    UI.section(mp, "CHESTS")
-    UI.toggle(mp, "Chest ESP", "Highlight chests on the map", false, function(s) M.setChestESP(s) end)
-    UI.toggle(mp, "Auto collect chests", "Teleport chest to chest (nearest first)", false, function(s) M.setChestFarm(s) end)
+    UI.section(mp, "หีบสมบัติ")
+    UI.toggle(mp, "ESP หีบสมบัติ", "แสดงหีบสมบัติบนแผนที่", false, function(s) M.setChestESP(s) end)
+    UI.toggle(mp, "เก็บหีบอัตโนมัติ", "วาร์ปเก็บหีบทีละใบ โดยเริ่มจากใบที่ใกล้สุด", false, function(s) M.setChestFarm(s) end)
 
     Core.register("fruits", M)
     return M

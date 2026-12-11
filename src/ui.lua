@@ -35,6 +35,13 @@ local C = {
 local TOGGLE_KEY = Enum.KeyCode.RightShift
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
 local TOGGLE_ICON_DIRECT = "rbxassetid://137991933013870"
+local TAB_LABELS = {
+    Info = "ข้อมูล", Farm = "ฟาร์ม", ["Farm 2"] = "ฟาร์ม 2", ["Farm 3"] = "ฟาร์ม 3",
+    PVP = "ต่อสู้", Teleport = "วาร์ป", Sea = "เดินทางข้ามทะเล", Fruit = "ผลไม้",
+    Shop = "ร้านค้า", ["Shop 2"] = "ร้านค้า 2", ["Shop 3"] = "ร้านค้า 3",
+    ["Raids/Events"] = "เรด / อีเวนต์", Extras = "พิเศษ", Player = "ผู้เล่น",
+    Config = "ตั้งค่า", Logs = "บันทึก",
+}
 
 local function new(class, props, parent)
     local o = Instance.new(class)
@@ -250,7 +257,7 @@ function UI.addTab(name, desc, sea)
     }, UI._tabList)
     corner(btn, 6)
     new("TextLabel", {
-        Name = "Name", Text = name, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+        Name = "Name", Text = TAB_LABELS[name] or name, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -16, 0, 18), Position = UDim2.fromOffset(10, 5),
     }, btn)

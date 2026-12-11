@@ -13,22 +13,22 @@ local UI = genv.__BF_UI or require(script.Parent.ui)
 Core.register("ui", UI)
 UI.build(Core)
 local TABS = {
-    { "Info",     "Player and script info" },
-    { "Farm",     "Level farm and quests", "Sea1" },
-    { "Farm 2",   "Level farm and quests", "Sea2" },
-    { "Farm 3",   "Level farm and quests", "Sea3" },
-    { "PVP",      "Combat, aura, aimbot, players" },
-    { "Teleport", "Move, islands and waypoints" },
-    { "Sea",      "Sea travel and transitions", "Sea1,Sea2" },
-    { "Fruit",    "Fruit ESP, collect and dealer" },
-    { "Shop",     "Buy Sea 1 items", "Sea1" },
-    { "Shop 2",   "Buy Sea 2 items", "Sea2" },
-    { "Shop 3",   "Buy Sea 3 items", "Sea3" },
-    { "Raids/Events", "Raids, sea events, leviathan", "Sea2,Sea3" },
-    { "Extras",   "Race V4, awakening, special bosses", "Sea3" },
-    { "Player",   "Player ESP and mobility" },
-    { "Config",   "Save and restore settings" },
-    { "Logs",     "Actions and proofs" },
+    { "Info",     "ข้อมูลผู้เล่นและสคริปต์" },
+    { "Farm",     "ฟาร์มเลเวลและทำเควสต์", "Sea1" },
+    { "Farm 2",   "ฟาร์มเลเวลและทำเควสต์", "Sea2" },
+    { "Farm 3",   "ฟาร์มเลเวลและทำเควสต์", "Sea3" },
+    { "PVP",      "ต่อสู้ ออร่า เล็งเป้า และผู้เล่น", "" },
+    { "Teleport", "เดินทาง เกาะ และจุดบันทึก" },
+    { "Sea",      "เดินทางข้ามทะเล", "Sea1,Sea2" },
+    { "Fruit",    "ค้นหา เก็บ และซื้อผลไม้" },
+    { "Shop",     "ซื้อของใน Sea 1", "Sea1" },
+    { "Shop 2",   "ซื้อของใน Sea 2", "Sea2" },
+    { "Shop 3",   "ซื้อของใน Sea 3", "Sea3" },
+    { "Raids/Events", "เรด อีเวนต์ทะเล และ Leviathan", "Sea2,Sea3" },
+    { "Extras",   "Race V4 การปลุกพลัง และบอสพิเศษ", "Sea3" },
+    { "Player",   "ESP ผู้เล่นและการเคลื่อนที่" },
+    { "Config",   "บันทึกและโหลดการตั้งค่า" },
+    { "Logs",     "ประวัติการทำงาน" },
 }
 for _, t in ipairs(TABS) do UI.addTab(t[1], t[2], t[3]) end
 
@@ -53,27 +53,27 @@ Info.init(Core, UI)
 
 do
     local page = UI.page("Config")
-    local nameBox = UI.textbox(page, "Config name...")
-    UI.button(page, "Save config", "Save current settings under this name", function()
+    local nameBox = UI.textbox(page, "ชื่อการตั้งค่า...")
+    UI.button(page, "บันทึกการตั้งค่า", "บันทึกค่าปัจจุบันด้วยชื่อนี้", function()
         local n = (nameBox.Text ~= "" and nameBox.Text) or "default"
-        UI.notify(Core.saveNamedConfig(n) and ("Saved: " .. n) or "Save failed (executor?)")
+        UI.notify(Core.saveNamedConfig(n) and ("บันทึกแล้ว: " .. n) or "บันทึกไม่สำเร็จ (executor ไม่รองรับ)")
     end)
-    UI.section(page, "LOAD (type the name above, or pick below)")
+    UI.section(page, "โหลด (พิมพ์ชื่อด้านบนหรือเลือกด้านล่าง)")
     local saved = Core.listConfigs()
-    if #saved == 0 then saved = { "(type name above)" } end
-    local dd = UI.dropdown(page, "Saved", "Existing configs (at launch)", saved, function(_) end)
-    UI.button(page, "Load config", "Load the name in the box, else the dropdown", function()
+    if #saved == 0 then saved = { "(พิมพ์ชื่อด้านบน)" } end
+    local dd = UI.dropdown(page, "รายการที่บันทึก", "การตั้งค่าที่พบตอนเริ่มสคริปต์", saved, function(_) end)
+    UI.button(page, "โหลดการตั้งค่า", "ใช้ชื่อในช่องข้อความ หรือเลือกจากรายการ", function()
         local n = (nameBox.Text ~= "" and nameBox.Text) or dd.Get()
-        UI.notify(Core.loadNamedConfig(n) and ("Loaded: " .. n) or "Not found: " .. tostring(n))
+        UI.notify(Core.loadNamedConfig(n) and ("โหลดแล้ว: " .. n) or "ไม่พบการตั้งค่า: " .. tostring(n))
     end)
-    UI.section(page, "Last config auto-loads on start")
+    UI.section(page, "โหลดการตั้งค่าล่าสุดอัตโนมัติเมื่อเริ่ม")
 end
 
 do
     local page = UI.page("Logs")
     local out
-    UI.button(page, "Refresh", "Reload the log buffer", function() out.Text = Core.dumpLogs() end)
-    UI.button(page, "Clear", "Empty the log buffer", function() Core.logs = {}; out.Text = "" end)
+    UI.button(page, "รีเฟรช", "โหลดประวัติการทำงานใหม่", function() out.Text = Core.dumpLogs() end)
+    UI.button(page, "ล้างประวัติ", "ลบประวัติการทำงานทั้งหมด", function() Core.logs = {}; out.Text = "" end)
     out = UI.output(page)
     out.Text = Core.dumpLogs()
 end

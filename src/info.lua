@@ -6,7 +6,7 @@ local LP = Players.LocalPlayer
 local M = {}
 M.VERSION = "1.0.0"
 M._start = os.clock()
-M.sea = "Sea1"
+M.sea = "ทะเล1"
 
 local function dataVal(name)
     local ok, v = pcall(function() return LP.Data[name].Value end)
@@ -49,23 +49,23 @@ function M.init(Core, UI)
     local page = UI.page("Info")
     local v = {}
 
-    UI.section(page, "SCRIPT")
-    v.sea = UI.stat(page, "Sea")
-    v.version = UI.stat(page, "Version")
-    v.executor = UI.stat(page, "Executor")
-    v.uptime = UI.stat(page, "Uptime")
+    UI.section(page, "สคริปต์")
+    v.sea = UI.stat(page, "ทะเล")
+    v.version = UI.stat(page, "เวอร์ชัน")
+    v.executor = UI.stat(page, "ตัวรัน")
+    v.uptime = UI.stat(page, "เวลาใช้งาน")
 
-    UI.section(page, "PLAYER")
-    v.level = UI.stat(page, "Level")
-    v.beli = UI.stat(page, "Beli")
+    UI.section(page, "ผู้เล่น")
+    v.level = UI.stat(page, "เลเวล")
+    v.beli = UI.stat(page, "เบลี่")
     v.frag = UI.stat(page, "Fragments")
-    v.race = UI.stat(page, "Race")
+    v.race = UI.stat(page, "เผ่า")
 
-    UI.section(page, "LOADOUT")
-    v.fruit = UI.stat(page, "Fruit")
-    v.sword = UI.stat(page, "Sword")
-    v.gun = UI.stat(page, "Gun")
-    v.melee = UI.stat(page, "Melee")
+    UI.section(page, "อุปกรณ์")
+    v.fruit = UI.stat(page, "ผลไม้")
+    v.sword = UI.stat(page, "ดาบ")
+    v.gun = UI.stat(page, "ปืน")
+    v.melee = UI.stat(page, "ต่อสู้ประชิด")
 
     v.version.Text = M.VERSION
     v.executor.Text = executorName()
@@ -76,14 +76,14 @@ function M.init(Core, UI)
             if ok and sea then M.sea = sea; UI.setSea(sea) end
             v.sea.Text = M.sea
             v.uptime.Text = uptime()
-            v.level.Text = tostring(dataVal("Level") or "?")
-            v.beli.Text = comma(dataVal("Beli") or 0)
+            v.level.Text = tostring(dataVal("เลเวล") or "?")
+            v.beli.Text = comma(dataVal("เบลี่") or 0)
             v.frag.Text = comma(dataVal("Fragments") or 0)
-            v.race.Text = tostring(dataVal("Race") or "?")
-            v.fruit.Text = tostring(dataVal("DevilFruit") or "None")
-            v.sword.Text = equipped("Sword")
-            v.gun.Text = equipped("Gun")
-            v.melee.Text = equipped("Melee")
+            v.race.Text = tostring(dataVal("เผ่า") or "?")
+            v.fruit.Text = tostring(dataVal("Devilผลไม้") or "None")
+            v.sword.Text = equipped("ดาบ")
+            v.gun.Text = equipped("ปืน")
+            v.melee.Text = equipped("ต่อสู้ประชิด")
             task.wait(2)
         end
     end)

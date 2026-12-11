@@ -146,9 +146,9 @@ function M.setAutoRaid(on)
                         tp.go(part.Position + Vector3.new(0, 12, 0))
                     end
                     combat.attackOnce(target)
-                    M._status("Raid: clearing")
+                    M._status("เรด: กำลังกำจัดศัตรู")
                 else
-                    M._status("Raid: waiting for next wave")
+                    M._status("เรด: รอเวฟถัดไป")
                 end
                 task.wait(0.35)
             else
@@ -156,7 +156,7 @@ function M.setAutoRaid(on)
                 if not chipTool() then M.buyChip(); task.wait(0.8) end
                 local eq = equipChip()
                 if not eq then
-                    M._status("Raid: no Microchip — buy/hold one")
+                    M._status("เรด: ไม่มี Microchip — ซื้อหรือถือไว้ก่อน")
                     if M._core then M._core.warn("auto raid: chip not equipped (found=" .. tostring(chipTool() ~= nil) .. ")") end
                     task.wait(1.5)
                 else
@@ -165,7 +165,7 @@ function M.setAutoRaid(on)
                     task.wait(1.6)
                     equipChip()
                     local n = triggerAround(loc.button, 60)
-                    M._status(("Raid: pressing button... chip=%s fired=%d"):format(tostring(chipEquipped()), n))
+                    M._status(("เรด: กำลังกดปุ่ม... ชิป=%s กดแล้ว=%d"):format(tostring(chipEquipped()), n))
                     if M._core then M._core.info("auto raid", "tube button", "chip=" .. tostring(chipEquipped()), "n=" .. n) end
                     task.wait(2.5)
                 end
@@ -177,35 +177,35 @@ end
 
 function M.teleportEvent()
     local st = spiritTree()
-    if not st then if M._ui then M._ui.notify("Event remote missing") end return end
+    if not st then if M._ui then M._ui.notify("ไม่พบระบบอีเวนต์") end return end
     local ok = pcall(function() return st:InvokeServer("TeleportToEvent") end)
-    if M._ui then M._ui.notify(ok and "Teleporting to event..." or "No active event") end
+    if M._ui then M._ui.notify(ok and "กำลังวาร์ปไปอีเวนต์..." or "ไม่มีอีเวนต์ที่กำลังทำงาน") end
 end
 function M.eliteHunter()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("EliteHunter") end)
     if M._core then M._core.info("EliteHunter", "ok=" .. tostring(ok), tostring(v)) end
-    if M._ui then M._ui.notify(ok and "Elite Hunter claimed" or "Elite Hunter error") end
+    if M._ui then M._ui.notify(ok and "รับภารกิจ Elite Hunter แล้ว" or "Elite Hunter ผิดพลาด") end
 end
 function M.eliteProgress()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("EliteHunter", "Progress") end)
-    if M._ui then M._ui.notify(ok and ("Elite progress: " .. tostring(v)) or "Elite Hunter error") end
+    if M._ui then M._ui.notify(ok and ("ความคืบหน้า Elite: " .. tostring(v)) or "Elite Hunter ผิดพลาด") end
 end
 function M.leviathanGate()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("OpenLeviathanGate") end)
     if M._core then M._core.info("OpenLeviathanGate", "ok=" .. tostring(ok), tostring(v)) end
-    if M._ui then M._ui.notify(ok and v and "Leviathan gate opened" or "Leviathan unavailable") end
+    if M._ui then M._ui.notify(ok and v and "เปิดประตู Leviathan แล้ว" or "Leviathan ยังไม่พร้อมใช้งาน") end
 end
 function M.serverHop()
-    if M._ui then M._ui.notify("Server hopping...") end
+    if M._ui then M._ui.notify("กำลังเปลี่ยนเซิร์ฟเวอร์...") end
     pcall(function() TPS:Teleport(game.PlaceId, LP) end)
 end
 function M.pullLevers()
     local h = hrp(); if not h then return end
     local n = firePromptsNear(h.Position, 60)
-    if M._ui then M._ui.notify(n .. " prompt(s) fired nearby") end
+    if M._ui then M._ui.notify(n .. " พรอมต์ถูกกดใกล้ตัว") end
 end
 
 function M.stop()
@@ -234,25 +234,25 @@ function M.init(Core, UI)
     local page = UI.page("Raids/Events")
     if not page then return M end
 
-    UI.section(page, "AUTO RAID")
-    UI.dropdown(page, "Raid element", "Microchip element (your fruit to awaken)", M.elements, function(s) M.config.element = s end)
-    UI.toggle(page, "Auto Raid", "Buy chip, start the raid, then clear all waves", false, function(s) M.setAutoRaid(s) end)
-    UI.button(page, "Check raid status", "Query the raid NPC", function() local v = M.raidCheck(); if M._ui then M._ui.notify("Raid check: " .. tostring(v)) end end)
-    local statFrame = UI.section(page, "Raid: idle")
+    UI.section(page, "เรดอัตโนมัติ")
+    UI.dropdown(page, "ธาตุเรด", "ธาตุของ Microchip สำหรับปลุกพลังผลไม้", M.elements, function(s) M.config.element = s end)
+    UI.toggle(page, "เรดอัตโนมัติ", "ซื้อชิป เริ่มเรด และกำจัดศัตรูทุกเวฟ", false, function(s) M.setAutoRaid(s) end)
+    UI.button(page, "ตรวจสถานะเรด", "ตรวจสอบ NPC ของเรด", function() local v = M.raidCheck(); if M._ui then M._ui.notify("สถานะเรด: " .. tostring(v)) end end)
+    local statFrame = UI.section(page, "เรด: ยังไม่เริ่ม")
     M._statusLbl = statFrame and statFrame:FindFirstChildWhichIsA("TextLabel")
     function M._status(t) if M._statusLbl then M._statusLbl.Text = t end end
 
-    UI.section(page, "SEA EVENTS")
-    UI.button(page, "Teleport to event", "Go to the active sea event", function() M.teleportEvent() end)
-    UI.button(page, "Pull nearby levers / prompts", "Fire ProximityPrompts within 60 studs", function() M.pullLevers() end)
-    UI.button(page, "Server hop", "Rejoin the game (find another server)", function() M.serverHop() end)
+    UI.section(page, "อีเวนต์ทะเล")
+    UI.button(page, "วาร์ปไปอีเวนต์", "ไปยังอีเวนต์ทะเลที่กำลังทำงาน", function() M.teleportEvent() end)
+    UI.button(page, "กดคันโยก / พรอมต์ใกล้ตัว", "กด ProximityPrompt ในระยะ 60 studs", function() M.pullLevers() end)
+    UI.button(page, "เปลี่ยนเซิร์ฟเวอร์", "เข้าเกมเดิมใหม่เพื่อหาเซิร์ฟเวอร์อื่น", function() M.serverHop() end)
 
-    UI.section(page, "ELITE HUNTER")
-    UI.button(page, "Claim Elite Hunter", "Trigger the elite hunter reward/quest", function() M.eliteHunter() end)
-    UI.button(page, "Elite progress", "Show elite hunter progress", function() M.eliteProgress() end)
+    UI.section(page, "Elite Hunter")
+    UI.button(page, "รับภารกิจ Elite Hunter", "เรียกภารกิจหรือรางวัล Elite Hunter", function() M.eliteHunter() end)
+    UI.button(page, "ความคืบหน้า Elite", "แสดงความคืบหน้าของ Elite Hunter", function() M.eliteProgress() end)
 
-    UI.section(page, "LEVIATHAN")
-    UI.button(page, "Open Leviathan gate", "Open the leviathan gate (if active)", function() M.leviathanGate() end)
+    UI.section(page, "Leviathan")
+    UI.button(page, "เปิดประตู Leviathan", "เปิดประตู Leviathan หากอีเวนต์กำลังทำงาน", function() M.leviathanGate() end)
 
     Core.register("events", M)
     return M

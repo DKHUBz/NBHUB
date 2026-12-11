@@ -126,7 +126,7 @@ function M.setAutoSecondSea(on)
         end
         local lv = playerLevel()
         if lv < M.secondSea.level then
-            finish(("Auto Second Sea: requires level %d (you are %d)"):format(M.secondSea.level, lv))
+            finish(("ไปทะเลที่สองอัตโนมัติ: requires level %d (you are %d)"):format(M.secondSea.level, lv))
             return
         end
         M.go(M.secondSea.captain + Vector3.new(0, 4, 0))
@@ -139,10 +139,10 @@ function M.setAutoSecondSea(on)
         local c = commF()
         if c then
             local ok, res = pcall(function() return c:InvokeServer("TravelDressrosa") end)
-            if M._core then M._core.info("Auto Second Sea", "TravelDressrosa", "ok=" .. tostring(ok), tostring(res)) end
+            if M._core then M._core.info("ไปทะเลที่สองอัตโนมัติ", "TravelDressrosa", "ok=" .. tostring(ok), tostring(res)) end
             finish("Traveling to the Second Sea...")
         else
-            finish("Auto Second Sea: remote missing")
+            finish("ไปทะเลที่สองอัตโนมัติ: remote missing")
         end
     end)
 end
@@ -159,16 +159,16 @@ function M.setAutoThirdSea(on)
         end
         local lv = playerLevel()
         if lv < M.thirdSea.level then
-            finish(("Auto Third Sea: requires level %d (you are %d)"):format(M.thirdSea.level, lv))
+            finish(("ไปทะเลที่สามอัตโนมัติ: requires level %d (you are %d)"):format(M.thirdSea.level, lv))
             return
         end
         local c = commF()
         if c then
             local ok, res = pcall(function() return c:InvokeServer("TravelZou") end)
-            if M._core then M._core.info("Auto Third Sea", "TravelZou", "ok=" .. tostring(ok), tostring(res)) end
+            if M._core then M._core.info("ไปทะเลที่สามอัตโนมัติ", "TravelZou", "ok=" .. tostring(ok), tostring(res)) end
             finish("Traveling to the Third Sea...")
         else
-            finish("Auto Third Sea: remote missing")
+            finish("ไปทะเลที่สามอัตโนมัติ: remote missing")
         end
     end)
 end
@@ -194,20 +194,20 @@ function M.init(Core, UI)
 
     local page = UI.page("Teleport")
 
-    UI.button(page, "Notify current position", "Show and log your coordinates", function()
+    UI.button(page, "แจ้งตำแหน่งปัจจุบัน", "แสดงและบันทึกพิกัดของคุณ", function()
         local hrp = M.hrp()
-        if not hrp then UI.notify("No character"); return end
+        if not hrp then UI.notify("ไม่พบตัวละคร"); return end
         local p = hrp.Position
         UI.notify(("X %.1f   Y %.1f   Z %.1f"):format(p.X, p.Y, p.Z))
         Core.info("pos", ("%.1f, %.1f, %.1f"):format(p.X, p.Y, p.Z))
     end)
 
-    UI.button(page, "Set Spawn Here", "Set your respawn point to this location", function()
+    UI.button(page, "ตั้งจุดเกิดที่นี่", "ตั้งจุดเกิดใหม่ที่ตำแหน่งนี้", function()
         local c = commF()
-        if not c then UI.notify("Remote missing"); return end
+        if not c then UI.notify("ไม่พบระบบเกม"); return end
         local ok, res = pcall(function() return c:InvokeServer("SetSpawnPoint") end)
         local done = ok and res ~= 0 and res ~= nil
-        UI.notify(done and "Spawn point set here" or "Set spawn failed (too far from a spawn?)")
+        UI.notify(done and "ตั้งจุดเกิดแล้ว" or "ตั้งจุดเกิดไม่สำเร็จ (ไกลจากจุดเกิดเกินไปหรือไม่)")
         Core.info("SetSpawnPoint", "ok=" .. tostring(ok), tostring(res))
     end)
 
@@ -219,18 +219,18 @@ function M.init(Core, UI)
         for _, e in ipairs(list) do names[#names + 1] = e.name end
         local dd = UI.dropdown(page, label, hint, names, function(_) end)
         g[#g + 1] = dd.frame
-        local btn = UI.button(page, "Go to " .. label:lower(), "Fly there", function()
+        local btn = UI.button(page, "ไปที่ " .. label, "วาร์ปไปที่นั่น", function()
             for _, e in ipairs(list) do if e.name == dd.Get() then M.go(e.pos + Vector3.new(0, 5, 0)); break end end
         end)
         g[#g + 1] = btn.Parent
     end
 
-    goList("Sea1", "ISLANDS", "Island", "Fly to an island", M.islands)
-    goList("Sea1", "BOSSES", "Boss", "Fly to a boss", M.bosses)
-    goList("Sea2", "ISLANDS", "Island 2", "Fly to an island", M.islands2)
-    goList("Sea2", "BOSSES", "Boss 2", "Fly to a boss", M.bosses2)
-    goList("Sea3", "ISLANDS", "Island 3", "Fly to an island", M.islands3)
-    goList("Sea3", "BOSSES", "Boss 3", "Fly to a boss", M.bosses3)
+    goList("Sea1", "เกาะ", "Island", "บินไปยังเกาะ", M.islands)
+    goList("Sea1", "บอส", "Boss", "บินไปยังบอส", M.bosses)
+    goList("Sea2", "เกาะ", "Island 2", "บินไปยังเกาะ", M.islands2)
+    goList("Sea2", "บอส", "Boss 2", "บินไปยังบอส", M.bosses2)
+    goList("Sea3", "เกาะ", "Island 3", "บินไปยังเกาะ", M.islands3)
+    goList("Sea3", "บอส", "Boss 3", "บินไปยังบอส", M.bosses3)
 
     UI.onSea(function(sea)
         for s, g in pairs(groups) do
@@ -238,31 +238,31 @@ function M.init(Core, UI)
         end
     end)
 
-    UI.section(page, "WAYPOINTS")
-    local function addBtn(w) UI.button(page, "Go: " .. w.name, "Saved waypoint", function() M.go(w.pos) end) end
+    UI.section(page, "จุดบันทึก")
+    local function addBtn(w) UI.button(page, "ไป: " .. w.name, "จุดบันทึกที่บันทึกไว้", function() M.go(w.pos) end) end
     for _, w in ipairs(M.waypoints) do addBtn(w) end
-    local nameBox = UI.textbox(page, "New waypoint name...")
-    UI.button(page, "Save current position", "Store your position as a waypoint", function()
+    local nameBox = UI.textbox(page, "ชื่อจุดบันทึกใหม่...")
+    UI.button(page, "บันทึกตำแหน่งปัจจุบัน", "บันทึกตำแหน่งเป็นจุดบันทึก", function()
         local hrp = M.hrp()
-        if not hrp then UI.notify("No character"); return end
+        if not hrp then UI.notify("ไม่พบตัวละคร"); return end
         local name = (nameBox.Text ~= "" and nameBox.Text) or ("WP " .. (#M.waypoints + 1))
         local w = { name = name, pos = hrp.Position }
         M.waypoints[#M.waypoints + 1] = w
         addBtn(w); nameBox.Text = ""
-        UI.notify("Saved: " .. name)
+        UI.notify("บันทึกแล้ว: " .. name)
     end)
 
     local seaPage = UI.page("Sea")
     if seaPage then
-        UI.section(seaPage, "SECOND SEA")
-        M._seaToggle = UI.toggle(seaPage, "Auto Second Sea",
+        UI.section(seaPage, "ทะเลที่สอง")
+        M._seaToggle = UI.toggle(seaPage, "ไปทะเลที่สองอัตโนมัติ",
             "Fly to the Experienced Captain and sail to Sea 2 (requires Lv 700)", false,
             function(s) M.setAutoSecondSea(s) end)
-        UI.button(seaPage, "Go to Experienced Captain", "Fly to the Sea 2 ferry NPC", function()
+        UI.button(seaPage, "ไปหา Experienced Captain", "บินไปหา NPC เดินทางไป Sea 2", function()
             M.go(M.secondSea.captain + Vector3.new(0, 4, 0))
         end)
-        UI.section(seaPage, "THIRD SEA")
-        M._sea3Toggle = UI.toggle(seaPage, "Auto Third Sea",
+        UI.section(seaPage, "ทะเลที่สาม")
+        M._sea3Toggle = UI.toggle(seaPage, "ไปทะเลที่สามอัตโนมัติ",
             "Sail from Sea 2 to Sea 3 via Mr. Captain (requires Lv 1500)", false,
             function(s) M.setAutoThirdSea(s) end)
     end

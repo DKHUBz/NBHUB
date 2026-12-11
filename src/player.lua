@@ -1,4 +1,4 @@
--- Player: ESP, mobility (NoClip / Walk on Water / Speed / Jump), Haki keep-on, Anti-AFK.
+-- Player: ESP, mobility (ทะลุกำแพง / เดินบนน้ำ / Speed / Jump), Haki keep-on, ป้องกัน AFK.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RS = game:GetService("ReplicatedStorage")
@@ -117,22 +117,22 @@ function M.init(Core, UI)
 
     local page = UI.page("Player")
 
-    UI.toggle(page, "Player ESP", "Highlight players and show distance", true, function(s) M.setESP(s) end)
+    UI.toggle(page, "ESP ผู้เล่น", "แสดงตำแหน่งและระยะผู้เล่น", true, function(s) M.setESP(s) end)
 
-    UI.section(page, "MOBILITY")
-    UI.toggle(page, "NoClip", "Walk through walls", false, function(s) M.config.noclip = s end)
-    UI.toggle(page, "Walk on Water", "Invisible platform over water", true, function(s) M.config.walkWater = s end)
-    UI.toggle(page, "Speed boost", "Faster walk speed", false, function(s) M.config.speedOn = s end)
-    UI.slider(page, "Walk speed", "Speed value", 16, 300, M.config.walkSpeed, function(v) M.config.walkSpeed = v end)
-    UI.toggle(page, "Super jump", "Higher jump", false, function(s) M.config.jumpOn = s end)
-    UI.slider(page, "Jump power", "Jump value", 50, 500, M.config.jumpPower, function(v) M.config.jumpPower = v end)
+    UI.section(page, "การเคลื่อนที่")
+    UI.toggle(page, "ทะลุกำแพง", "เดินทะลุกำแพง", false, function(s) M.config.noclip = s end)
+    UI.toggle(page, "เดินบนน้ำ", "สร้างพื้นล่องหนเหนือน้ำ", true, function(s) M.config.walkWater = s end)
+    UI.toggle(page, "เพิ่มความเร็ว", "เดินเร็วขึ้น", false, function(s) M.config.speedOn = s end)
+    UI.slider(page, "ความเร็วเดิน", "ค่าความเร็ว", 16, 300, M.config.walkSpeed, function(v) M.config.walkSpeed = v end)
+    UI.toggle(page, "กระโดดสูง", "กระโดดได้สูงขึ้น", false, function(s) M.config.jumpOn = s end)
+    UI.slider(page, "พลังการกระโดด", "ค่าการกระโดด", 50, 500, M.config.jumpPower, function(v) M.config.jumpPower = v end)
 
-    UI.section(page, "HAKI")
-    UI.toggle(page, "Auto Ken", "Keep Observation Haki on (must be unlocked)", true, function(s) M.setKen(s) end)
-    UI.toggle(page, "Auto Buso", "Keep Armament Haki on (must be unlocked)", true, function(s) M.setBuso(s) end)
+    UI.section(page, "ฮาคิ")
+    UI.toggle(page, "เปิด Ken อัตโนมัติ", "เปิดฮาคิสังเกตตลอด (ต้องปลดล็อกแล้ว)", true, function(s) M.setKen(s) end)
+    UI.toggle(page, "เปิด Buso อัตโนมัติ", "เปิดฮาคิเกราะตลอด (ต้องปลดล็อกแล้ว)", true, function(s) M.setBuso(s) end)
 
-    UI.section(page, "UTILITY")
-    UI.toggle(page, "Anti-AFK", "Prevent the 20-min idle kick (on by default)", true, function(s) M.setAntiAfk(s) end)
+    UI.section(page, "เครื่องมือ")
+    UI.toggle(page, "ป้องกัน AFK", "ป้องกันการเตะเมื่ออยู่นิ่ง 20 นาที (เปิดไว้)", true, function(s) M.setAntiAfk(s) end)
 
     Core.track(RunService.Heartbeat:Connect(function()
         if not M._espOn then return end

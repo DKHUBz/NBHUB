@@ -21,97 +21,97 @@ M._decollided = setmetatable({}, { __mode = "k" })
 M.stats = { "Melee", "Defense", "Sword", "Gun", "Blox Fruit" }
 
 M.sea1 = {
-    { id = "BanditQuest1",  tier = 1, level = 1,   mob = "Bandit",              label = "Bandit (Lv 1)" },
-    { id = "JungleQuest",   tier = 1, level = 10,  mob = "Monkey",              label = "Monkey (Lv 10)" },
-    { id = "JungleQuest",   tier = 2, level = 15,  mob = "Gorilla",             label = "Gorilla (Lv 15)" },
-    { id = "BuggyQuest1",   tier = 1, level = 30,  mob = "Pirate",              label = "Pirate (Lv 30)" },
-    { id = "BuggyQuest1",   tier = 2, level = 40,  mob = "Brute",               label = "Brute (Lv 40)" },
-    { id = "DesertQuest",   tier = 1, level = 60,  mob = "Desert Bandit",       label = "Desert Bandit (Lv 60)" },
-    { id = "DesertQuest",   tier = 2, level = 75,  mob = "Desert Officer",      label = "Desert Officer (Lv 75)" },
-    { id = "SnowQuest",     tier = 1, level = 90,  mob = "Snow Bandit",         label = "Snow Bandit (Lv 90)" },
-    { id = "SnowQuest",     tier = 2, level = 100, mob = "Snowman",             label = "Snowman (Lv 100)" },
-    { id = "MarineQuest2",  tier = 1, level = 120, mob = "Chief Petty Officer", label = "Chief Petty Officer (Lv 120)" },
-    { id = "MarineQuest2",  tier = 2, level = 130, mob = "Vice Admiral",        label = "Vice Admiral (Lv 130)" },
-    { id = "SkyQuest",      tier = 1, level = 150, mob = "Sky Bandit",          label = "Sky Bandit (Lv 150)" },
-    { id = "SkyQuest",      tier = 2, level = 175, mob = "Dark Master",         label = "Dark Master (Lv 175)" },
-    { id = "PrisonerQuest", tier = 1, level = 190, mob = "Prisoner",            label = "Prisoner (Lv 190)" },
-    { id = "PrisonerQuest", tier = 2, level = 210, mob = "Dangerous Prisoner",  label = "Dangerous Prisoner (Lv 210)" },
-    { id = "ColosseumQuest",tier = 1, level = 250, mob = "Toga Warrior",        label = "Toga Warrior (Lv 250)" },
-    { id = "ColosseumQuest",tier = 2, level = 275, mob = "Gladiator",           label = "Gladiator (Lv 275)" },
-    { id = "MagmaQuest",    tier = 1, level = 300, mob = "Military Soldier",    label = "Military Soldier (Lv 300)" },
-    { id = "MagmaQuest",    tier = 2, level = 325, mob = "Military Spy",        label = "Military Spy (Lv 325)" },
-    { id = "FishmanQuest",  tier = 1, level = 375, mob = "Fishman Warrior",     label = "Fishman Warrior (Lv 375)" },
-    { id = "FishmanQuest",  tier = 2, level = 400, mob = "Fishman Commando",    label = "Fishman Commando (Lv 400)" },
-    { id = "SkyExp1Quest",  tier = 1, level = 450, mob = "God's Guard",         label = "God's Guard (Lv 450)" },
-    { id = "SkyExp1Quest",  tier = 2, level = 475, mob = "Shanda",             label = "Shanda (Lv 475)" },
-    { id = "SkyExp2Quest",  tier = 1, level = 525, mob = "Royal Squad",        label = "Royal Squad (Lv 525)" },
-    { id = "SkyExp2Quest",  tier = 2, level = 550, mob = "Royal Soldier",      label = "Royal Soldier (Lv 550)" },
-    { id = "FountainQuest", tier = 1, level = 625, mob = "Galley Pirate",      label = "Galley Pirate (Lv 625)" },
-    { id = "FountainQuest", tier = 2, level = 650, mob = "Galley Captain",     label = "Galley Captain (Lv 650)" },
+    { id = "Banditเควสต์1",  tier = 1, level = 1,   mob = "Bandit",              label = "Bandit (Lv 1)" },
+    { id = "Jungleเควสต์",   tier = 1, level = 10,  mob = "Monkey",              label = "Monkey (Lv 10)" },
+    { id = "Jungleเควสต์",   tier = 2, level = 15,  mob = "Gorilla",             label = "Gorilla (Lv 15)" },
+    { id = "Buggyเควสต์1",   tier = 1, level = 30,  mob = "Pirate",              label = "Pirate (Lv 30)" },
+    { id = "Buggyเควสต์1",   tier = 2, level = 40,  mob = "Brute",               label = "Brute (Lv 40)" },
+    { id = "Desertเควสต์",   tier = 1, level = 60,  mob = "Desert Bandit",       label = "Desert Bandit (Lv 60)" },
+    { id = "Desertเควสต์",   tier = 2, level = 75,  mob = "Desert Officer",      label = "Desert Officer (Lv 75)" },
+    { id = "Snowเควสต์",     tier = 1, level = 90,  mob = "Snow Bandit",         label = "Snow Bandit (Lv 90)" },
+    { id = "Snowเควสต์",     tier = 2, level = 100, mob = "Snowman",             label = "Snowman (Lv 100)" },
+    { id = "Marineเควสต์2",  tier = 1, level = 120, mob = "Chief Petty Officer", label = "Chief Petty Officer (Lv 120)" },
+    { id = "Marineเควสต์2",  tier = 2, level = 130, mob = "Vice Admiral",        label = "Vice Admiral (Lv 130)" },
+    { id = "Skyเควสต์",      tier = 1, level = 150, mob = "Sky Bandit",          label = "Sky Bandit (Lv 150)" },
+    { id = "Skyเควสต์",      tier = 2, level = 175, mob = "Dark Master",         label = "Dark Master (Lv 175)" },
+    { id = "Prisonerเควสต์", tier = 1, level = 190, mob = "Prisoner",            label = "Prisoner (Lv 190)" },
+    { id = "Prisonerเควสต์", tier = 2, level = 210, mob = "Dangerous Prisoner",  label = "Dangerous Prisoner (Lv 210)" },
+    { id = "Colosseumเควสต์",tier = 1, level = 250, mob = "Toga Warrior",        label = "Toga Warrior (Lv 250)" },
+    { id = "Colosseumเควสต์",tier = 2, level = 275, mob = "Gladiator",           label = "Gladiator (Lv 275)" },
+    { id = "Magmaเควสต์",    tier = 1, level = 300, mob = "Military Soldier",    label = "Military Soldier (Lv 300)" },
+    { id = "Magmaเควสต์",    tier = 2, level = 325, mob = "Military Spy",        label = "Military Spy (Lv 325)" },
+    { id = "Fishmanเควสต์",  tier = 1, level = 375, mob = "Fishman Warrior",     label = "Fishman Warrior (Lv 375)" },
+    { id = "Fishmanเควสต์",  tier = 2, level = 400, mob = "Fishman Commando",    label = "Fishman Commando (Lv 400)" },
+    { id = "SkyExp1เควสต์",  tier = 1, level = 450, mob = "God's Guard",         label = "God's Guard (Lv 450)" },
+    { id = "SkyExp1เควสต์",  tier = 2, level = 475, mob = "Shanda",             label = "Shanda (Lv 475)" },
+    { id = "SkyExp2เควสต์",  tier = 1, level = 525, mob = "Royal Squad",        label = "Royal Squad (Lv 525)" },
+    { id = "SkyExp2เควสต์",  tier = 2, level = 550, mob = "Royal Soldier",      label = "Royal Soldier (Lv 550)" },
+    { id = "Fountainเควสต์", tier = 1, level = 625, mob = "Galley Pirate",      label = "Galley Pirate (Lv 625)" },
+    { id = "Fountainเควสต์", tier = 2, level = 650, mob = "Galley Captain",     label = "Galley Captain (Lv 650)" },
 }
 M.sea2 = {
-    { id = "Area1Quest",       tier = 1, level = 700,  mob = "Raider",             label = "Raider (Lv 700)" },
-    { id = "Area1Quest",       tier = 2, level = 725,  mob = "Mercenary",          label = "Mercenary (Lv 725)" },
-    { id = "Area2Quest",       tier = 1, level = 775,  mob = "Swan Pirate",        label = "Swan Pirate (Lv 775)" },
-    { id = "Area2Quest",       tier = 2, level = 800,  mob = "Factory Staff",      label = "Factory Staff (Lv 800)" },
-    { id = "MarineQuest3",     tier = 1, level = 875,  mob = "Marine Lieutenant",  label = "Marine Lieutenant (Lv 875)" },
-    { id = "MarineQuest3",     tier = 2, level = 900,  mob = "Marine Captain",     label = "Marine Captain (Lv 900)" },
-    { id = "ZombieQuest",      tier = 1, level = 950,  mob = "Zombie",             label = "Zombie (Lv 950)" },
-    { id = "ZombieQuest",      tier = 2, level = 975,  mob = "Vampire",            label = "Vampire (Lv 975)" },
-    { id = "SnowMountainQuest",tier = 1, level = 1000, mob = "Snow Trooper",       label = "Snow Trooper (Lv 1000)" },
-    { id = "SnowMountainQuest",tier = 2, level = 1050, mob = "Winter Warrior",     label = "Winter Warrior (Lv 1050)" },
-    { id = "IceSideQuest",     tier = 1, level = 1100, mob = "Lab Subordinate",    label = "Lab Subordinate (Lv 1100)" },
-    { id = "IceSideQuest",     tier = 2, level = 1125, mob = "Horned Warrior",     label = "Horned Warrior (Lv 1125)" },
-    { id = "FireSideQuest",    tier = 1, level = 1175, mob = "Magma Ninja",        label = "Magma Ninja (Lv 1175)" },
-    { id = "FireSideQuest",    tier = 2, level = 1200, mob = "Lava Pirate",        label = "Lava Pirate (Lv 1200)" },
-    { id = "ShipQuest1",       tier = 1, level = 1250, mob = "Ship Deckhand",      label = "Ship Deckhand (Lv 1250)" },
-    { id = "ShipQuest1",       tier = 2, level = 1275, mob = "Ship Engineer",      label = "Ship Engineer (Lv 1275)" },
-    { id = "ShipQuest2",       tier = 1, level = 1300, mob = "Ship Steward",       label = "Ship Steward (Lv 1300)" },
-    { id = "ShipQuest2",       tier = 2, level = 1325, mob = "Ship Officer",       label = "Ship Officer (Lv 1325)" },
-    { id = "FrostQuest",       tier = 1, level = 1350, mob = "Arctic Warrior",     label = "Arctic Warrior (Lv 1350)" },
-    { id = "FrostQuest",       tier = 2, level = 1375, mob = "Snow Lurker",        label = "Snow Lurker (Lv 1375)" },
-    { id = "ForgottenQuest",   tier = 1, level = 1425, mob = "Sea Soldier",        label = "Sea Soldier (Lv 1425)" },
-    { id = "ForgottenQuest",   tier = 2, level = 1450, mob = "Water Fighter",      label = "Water Fighter (Lv 1450)" },
-    { id = "BartiloQuest",     tier = 1, level = 775,  mob = "Swan Pirate",        kills = 50, label = "Bartilo Quest (50 Swan Pirates)" },
+    { id = "Area1เควสต์",       tier = 1, level = 700,  mob = "Raider",             label = "Raider (Lv 700)" },
+    { id = "Area1เควสต์",       tier = 2, level = 725,  mob = "Mercenary",          label = "Mercenary (Lv 725)" },
+    { id = "Area2เควสต์",       tier = 1, level = 775,  mob = "Swan Pirate",        label = "Swan Pirate (Lv 775)" },
+    { id = "Area2เควสต์",       tier = 2, level = 800,  mob = "Factory Staff",      label = "Factory Staff (Lv 800)" },
+    { id = "Marineเควสต์3",     tier = 1, level = 875,  mob = "Marine Lieutenant",  label = "Marine Lieutenant (Lv 875)" },
+    { id = "Marineเควสต์3",     tier = 2, level = 900,  mob = "Marine Captain",     label = "Marine Captain (Lv 900)" },
+    { id = "Zombieเควสต์",      tier = 1, level = 950,  mob = "Zombie",             label = "Zombie (Lv 950)" },
+    { id = "Zombieเควสต์",      tier = 2, level = 975,  mob = "Vampire",            label = "Vampire (Lv 975)" },
+    { id = "SnowMountainเควสต์",tier = 1, level = 1000, mob = "Snow Trooper",       label = "Snow Trooper (Lv 1000)" },
+    { id = "SnowMountainเควสต์",tier = 2, level = 1050, mob = "Winter Warrior",     label = "Winter Warrior (Lv 1050)" },
+    { id = "IceSideเควสต์",     tier = 1, level = 1100, mob = "Lab Subordinate",    label = "Lab Subordinate (Lv 1100)" },
+    { id = "IceSideเควสต์",     tier = 2, level = 1125, mob = "Horned Warrior",     label = "Horned Warrior (Lv 1125)" },
+    { id = "FireSideเควสต์",    tier = 1, level = 1175, mob = "Magma Ninja",        label = "Magma Ninja (Lv 1175)" },
+    { id = "FireSideเควสต์",    tier = 2, level = 1200, mob = "Lava Pirate",        label = "Lava Pirate (Lv 1200)" },
+    { id = "Shipเควสต์1",       tier = 1, level = 1250, mob = "Ship Deckhand",      label = "Ship Deckhand (Lv 1250)" },
+    { id = "Shipเควสต์1",       tier = 2, level = 1275, mob = "Ship Engineer",      label = "Ship Engineer (Lv 1275)" },
+    { id = "Shipเควสต์2",       tier = 1, level = 1300, mob = "Ship Steward",       label = "Ship Steward (Lv 1300)" },
+    { id = "Shipเควสต์2",       tier = 2, level = 1325, mob = "Ship Officer",       label = "Ship Officer (Lv 1325)" },
+    { id = "Frostเควสต์",       tier = 1, level = 1350, mob = "Arctic Warrior",     label = "Arctic Warrior (Lv 1350)" },
+    { id = "Frostเควสต์",       tier = 2, level = 1375, mob = "Snow Lurker",        label = "Snow Lurker (Lv 1375)" },
+    { id = "Forgottenเควสต์",   tier = 1, level = 1425, mob = "Sea Soldier",        label = "Sea Soldier (Lv 1425)" },
+    { id = "Forgottenเควสต์",   tier = 2, level = 1450, mob = "Water Fighter",      label = "Water Fighter (Lv 1450)" },
+    { id = "Bartiloเควสต์",     tier = 1, level = 775,  mob = "Swan Pirate",        kills = 50, label = "Bartilo เควสต์ (50 Swan Pirates)" },
 }
 M.sea3 = {
-    { id = "PiratePortQuest",    tier = 1, level = 1500, mob = "Pirate Millionaire",    label = "Pirate Millionaire (Lv 1500)" },
-    { id = "PiratePortQuest",    tier = 2, level = 1525, mob = "Pistol Billionaire",    label = "Pistol Billionaire (Lv 1525)" },
-    { id = "DragonCrewQuest",    tier = 1, level = 1575, mob = "Dragon Crew Warrior",   label = "Dragon Crew Warrior (Lv 1575)" },
-    { id = "VenomCrewQuest",     tier = 4, level = 1700, mob = "Marine Commodore",      label = "Marine Commodore (Lv 1700)" },
-    { id = "VenomCrewQuest",     tier = 5, level = 1725, mob = "Marine Rear Admiral",   label = "Marine Rear Admiral (Lv 1725)" },
-    { id = "VenomCrewQuest",     tier = 7, level = 1775, mob = "Fishman Raider",        label = "Fishman Raider (Lv 1775)" },
-    { id = "VenomCrewQuest",     tier = 8, level = 1800, mob = "Fishman Captain",       label = "Fishman Captain (Lv 1800)" },
-    { id = "VenomCrewQuest",     tier = 9, level = 1825, mob = "Forest Pirate",         label = "Forest Pirate (Lv 1825)" },
-    { id = "VenomCrewQuest",     tier = 10, level = 1850, mob = "Mythological Pirate",  label = "Mythological Pirate (Lv 1850)" },
-    { id = "VenomCrewQuest",     tier = 12, level = 1900, mob = "Jungle Pirate",        label = "Jungle Pirate (Lv 1900)" },
-    { id = "VenomCrewQuest",     tier = 13, level = 1925, mob = "Musketeer Pirate",     label = "Musketeer Pirate (Lv 1925)" },
-    { id = "HauntedQuest1",      tier = 1, level = 1975, mob = "Reborn Skeleton",       label = "Reborn Skeleton (Lv 1975)" },
-    { id = "HauntedQuest1",      tier = 2, level = 2000, mob = "Living Zombie",         label = "Living Zombie (Lv 2000)" },
-    { id = "HauntedQuest2",      tier = 2, level = 2050, mob = "Posessed Mummy",        label = "Posessed Mummy (Lv 2050)" },
-    { id = "NutsIslandQuest",    tier = 1, level = 2075, mob = "Peanut Scout",          label = "Peanut Scout (Lv 2075)" },
-    { id = "NutsIslandQuest",    tier = 2, level = 2100, mob = "Peanut President",      label = "Peanut President (Lv 2100)" },
-    { id = "IceCreamIslandQuest",tier = 1, level = 2125, mob = "Ice Cream Chef",        label = "Ice Cream Chef (Lv 2125)" },
-    { id = "IceCreamIslandQuest",tier = 2, level = 2150, mob = "Ice Cream Commander",   label = "Ice Cream Commander (Lv 2150)" },
-    { id = "CakeQuest2",         tier = 1, level = 2250, mob = "Baking Staff",          label = "Baking Staff (Lv 2250)" },
-    { id = "CakeQuest2",         tier = 2, level = 2275, mob = "Head Baker",            label = "Head Baker (Lv 2275)" },
-    { id = "ChocQuest1",         tier = 1, level = 2300, mob = "Cocoa Warrior",         label = "Cocoa Warrior (Lv 2300)" },
-    { id = "ChocQuest1",         tier = 2, level = 2325, mob = "Chocolate Bar Battler", label = "Chocolate Bar Battler (Lv 2325)" },
-    { id = "ChocQuest2",         tier = 1, level = 2350, mob = "Sweet Thief",           label = "Sweet Thief (Lv 2350)" },
-    { id = "ChocQuest2",         tier = 2, level = 2375, mob = "Candy Rebel",           label = "Candy Rebel (Lv 2375)" },
-    { id = "CandyQuest1",        tier = 1, level = 2400, mob = "Candy Pirate",          label = "Candy Pirate (Lv 2400)" },
-    { id = "CandyQuest1",        tier = 2, level = 2425, mob = "Snow Demon",            label = "Snow Demon (Lv 2425)" },
-    { id = "TikiQuest1",         tier = 1, level = 2450, mob = "Isle Outlaw",           label = "Isle Outlaw (Lv 2450)" },
-    { id = "TikiQuest1",         tier = 2, level = 2475, mob = "Island Boy",            label = "Island Boy (Lv 2475)" },
-    { id = "TikiQuest2",         tier = 1, level = 2500, mob = "Sun-kissed Warrior",    label = "Sun-kissed Warrior (Lv 2500)" },
-    { id = "TikiQuest2",         tier = 2, level = 2525, mob = "Isle Champion",         label = "Isle Champion (Lv 2525)" },
-    { id = "TikiQuest3",         tier = 1, level = 2550, mob = "Serpent Hunter",        label = "Serpent Hunter (Lv 2550)" },
-    { id = "TikiQuest3",         tier = 2, level = 2575, mob = "Skull Slayer",          label = "Skull Slayer (Lv 2575)" },
-    { id = "SubmergedQuest1",    tier = 1, level = 2600, mob = "Reef Bandit",           label = "Reef Bandit (Lv 2600)" },
-    { id = "SubmergedQuest1",    tier = 2, level = 2625, mob = "Coral Pirate",          label = "Coral Pirate (Lv 2625)" },
-    { id = "SubmergedQuest2",    tier = 1, level = 2650, mob = "Sea Chanter",           label = "Sea Chanter (Lv 2650)" },
-    { id = "SubmergedQuest2",    tier = 2, level = 2675, mob = "Ocean Prophet",         label = "Ocean Prophet (Lv 2675)" },
-    { id = "SubmergedQuest3",    tier = 2, level = 2700, mob = "Grand Devotee",         label = "Grand Devotee (Lv 2700)" },
+    { id = "PiratePortเควสต์",    tier = 1, level = 1500, mob = "Pirate Millionaire",    label = "Pirate Millionaire (Lv 1500)" },
+    { id = "PiratePortเควสต์",    tier = 2, level = 1525, mob = "Pistol Billionaire",    label = "Pistol Billionaire (Lv 1525)" },
+    { id = "DragonCrewเควสต์",    tier = 1, level = 1575, mob = "Dragon Crew Warrior",   label = "Dragon Crew Warrior (Lv 1575)" },
+    { id = "VenomCrewเควสต์",     tier = 4, level = 1700, mob = "Marine Commodore",      label = "Marine Commodore (Lv 1700)" },
+    { id = "VenomCrewเควสต์",     tier = 5, level = 1725, mob = "Marine Rear Admiral",   label = "Marine Rear Admiral (Lv 1725)" },
+    { id = "VenomCrewเควสต์",     tier = 7, level = 1775, mob = "Fishman Raider",        label = "Fishman Raider (Lv 1775)" },
+    { id = "VenomCrewเควสต์",     tier = 8, level = 1800, mob = "Fishman Captain",       label = "Fishman Captain (Lv 1800)" },
+    { id = "VenomCrewเควสต์",     tier = 9, level = 1825, mob = "Forest Pirate",         label = "Forest Pirate (Lv 1825)" },
+    { id = "VenomCrewเควสต์",     tier = 10, level = 1850, mob = "Mythological Pirate",  label = "Mythological Pirate (Lv 1850)" },
+    { id = "VenomCrewเควสต์",     tier = 12, level = 1900, mob = "Jungle Pirate",        label = "Jungle Pirate (Lv 1900)" },
+    { id = "VenomCrewเควสต์",     tier = 13, level = 1925, mob = "Musketeer Pirate",     label = "Musketeer Pirate (Lv 1925)" },
+    { id = "Hauntedเควสต์1",      tier = 1, level = 1975, mob = "Reborn Skeleton",       label = "Reborn Skeleton (Lv 1975)" },
+    { id = "Hauntedเควสต์1",      tier = 2, level = 2000, mob = "Living Zombie",         label = "Living Zombie (Lv 2000)" },
+    { id = "Hauntedเควสต์2",      tier = 2, level = 2050, mob = "Posessed Mummy",        label = "Posessed Mummy (Lv 2050)" },
+    { id = "NutsIslandเควสต์",    tier = 1, level = 2075, mob = "Peanut Scout",          label = "Peanut Scout (Lv 2075)" },
+    { id = "NutsIslandเควสต์",    tier = 2, level = 2100, mob = "Peanut President",      label = "Peanut President (Lv 2100)" },
+    { id = "IceCreamIslandเควสต์",tier = 1, level = 2125, mob = "Ice Cream Chef",        label = "Ice Cream Chef (Lv 2125)" },
+    { id = "IceCreamIslandเควสต์",tier = 2, level = 2150, mob = "Ice Cream Commander",   label = "Ice Cream Commander (Lv 2150)" },
+    { id = "Cakeเควสต์2",         tier = 1, level = 2250, mob = "Baking Staff",          label = "Baking Staff (Lv 2250)" },
+    { id = "Cakeเควสต์2",         tier = 2, level = 2275, mob = "Head Baker",            label = "Head Baker (Lv 2275)" },
+    { id = "Chocเควสต์1",         tier = 1, level = 2300, mob = "Cocoa Warrior",         label = "Cocoa Warrior (Lv 2300)" },
+    { id = "Chocเควสต์1",         tier = 2, level = 2325, mob = "Chocolate Bar Battler", label = "Chocolate Bar Battler (Lv 2325)" },
+    { id = "Chocเควสต์2",         tier = 1, level = 2350, mob = "Sweet Thief",           label = "Sweet Thief (Lv 2350)" },
+    { id = "Chocเควสต์2",         tier = 2, level = 2375, mob = "Candy Rebel",           label = "Candy Rebel (Lv 2375)" },
+    { id = "Candyเควสต์1",        tier = 1, level = 2400, mob = "Candy Pirate",          label = "Candy Pirate (Lv 2400)" },
+    { id = "Candyเควสต์1",        tier = 2, level = 2425, mob = "Snow Demon",            label = "Snow Demon (Lv 2425)" },
+    { id = "Tikiเควสต์1",         tier = 1, level = 2450, mob = "Isle Outlaw",           label = "Isle Outlaw (Lv 2450)" },
+    { id = "Tikiเควสต์1",         tier = 2, level = 2475, mob = "Island Boy",            label = "Island Boy (Lv 2475)" },
+    { id = "Tikiเควสต์2",         tier = 1, level = 2500, mob = "Sun-kissed Warrior",    label = "Sun-kissed Warrior (Lv 2500)" },
+    { id = "Tikiเควสต์2",         tier = 2, level = 2525, mob = "Isle Champion",         label = "Isle Champion (Lv 2525)" },
+    { id = "Tikiเควสต์3",         tier = 1, level = 2550, mob = "Serpent Hunter",        label = "Serpent Hunter (Lv 2550)" },
+    { id = "Tikiเควสต์3",         tier = 2, level = 2575, mob = "Skull Slayer",          label = "Skull Slayer (Lv 2575)" },
+    { id = "Submergedเควสต์1",    tier = 1, level = 2600, mob = "Reef Bandit",           label = "Reef Bandit (Lv 2600)" },
+    { id = "Submergedเควสต์1",    tier = 2, level = 2625, mob = "Coral Pirate",          label = "Coral Pirate (Lv 2625)" },
+    { id = "Submergedเควสต์2",    tier = 1, level = 2650, mob = "Sea Chanter",           label = "Sea Chanter (Lv 2650)" },
+    { id = "Submergedเควสต์2",    tier = 2, level = 2675, mob = "Ocean Prophet",         label = "Ocean Prophet (Lv 2675)" },
+    { id = "Submergedเควสต์3",    tier = 2, level = 2700, mob = "Grand Devotee",         label = "Grand Devotee (Lv 2700)" },
 }
 M.spawns = {
     ["Monkey"] = Vector3.new(-1866.3, 29.9, 21.6),
@@ -226,7 +226,7 @@ M.kills = {
 M.bosses = {
     { name = "Chef", level = 55, pos = Vector3.new(-1120.5, 54.7, 4121.2) },
     { name = "Yeti", level = 110, pos = Vector3.new(1181.7, 104.0, -1616.9) },
-    { name = "Mob Boss", level = 120, pos = Vector3.new(-2880.7, 6.7, 5430.9) },
+    { name = "Mob บอสเป้าหมาย", level = 120, pos = Vector3.new(-2880.7, 6.7, 5430.9) },
     { name = "Saber Expert", level = 200, pos = Vector3.new(-1527.2, 34.1, -33.2) },
     { name = "Warden", level = 230, pos = Vector3.new(5623.2, 1.4, 733.8) },
     { name = "Magma General", level = 350, pos = Vector3.new(-5625.7, 55.4, 8623.0) },
@@ -356,8 +356,8 @@ function M.startQuest()
     local c = commF()
     if not c then return end
     local q = M.selected or M.bestForLevel()
-    pcall(function() return c:InvokeServer("StartQuest", q.id, q.tier) end)
-    if M._core then M._core.info("StartQuest", q.id, q.tier, q.label) end
+    pcall(function() return c:InvokeServer("Startเควสต์", q.id, q.tier) end)
+    if M._core then M._core.info("Startเควสต์", q.id, q.tier, q.label) end
 end
 
 function M.addPoint(stat, amount)
@@ -494,7 +494,7 @@ function M.setFarm(on)
     M._fruitSkip = setmetatable({}, { __mode = "k" })
     M._fruitTries = setmetatable({}, { __mode = "k" })
     M._decollided = setmetatable({}, { __mode = "k" })
-    if on and not M.selected and M._ui then M._ui.notify("Auto quest: " .. M.bestForLevel().label) end
+    if on and not M.selected and M._ui then M._ui.notify("เควสต์อัตโนมัติ: " .. M.bestForLevel().label) end
     if on then
         M._farmGen = (M._farmGen or 0) + 1
         M._lastTick = os.clock()
@@ -578,9 +578,9 @@ function M.setMaterialFarm(on)
         local list = M.currentList()
         local src = M._matMob or (list[1] and list[1].mob)
         local q = src and entryByMob(list, src)
-        if not q then if M._ui then M._ui.notify("Pick a material first") end return end
+        if not q then if M._ui then M._ui.notify("เลือกวัสดุก่อน") end return end
         M.selected, M._curKey = q, nil
-        if M._ui then M._ui.notify("Material farm: " .. src) end
+        if M._ui then M._ui.notify("ฟาร์มวัสดุ: " .. src) end
     end
     M.setFarm(on)
 end
@@ -644,59 +644,59 @@ function M.init(Core, UI)
     local combat = Core.modules.combat
 
     local function buildFarm(page, mobs, bosses, saber, materials)
-        UI.toggle(page, "Auto level farm", "Quest + move to quest mob + attack", false, function(s) M.setFarm(s) end)
-        UI.toggle(page, "Farm Nearest", "Farm the nearest mob (any type, no quest)", false, function(s) M.setNearestFarm(s) end)
+        UI.toggle(page, "ฟาร์มเลเวลอัตโนมัติ", "รับเควสต์ ไปหาม็อบ และโจมตี", false, function(s) M.setFarm(s) end)
+        UI.toggle(page, "ฟาร์มม็อบใกล้สุด", "ฟาร์มม็อบที่ใกล้ที่สุดโดยไม่รับเควสต์", false, function(s) M.setNearestFarm(s) end)
         if materials then
-            UI.toggle(page, "Auto Next Island", "Auto-progress: farm the mob matching your level", false, function(s) M.setAutoNextIsland(s) end)
+            UI.toggle(page, "ไปเกาะถัดไปอัตโนมัติ", "ฟาร์มม็อบตามเลเวลและไปเกาะถัดไป", false, function(s) M.setAutoNextIsland(s) end)
         end
         local labels = { "Auto (by level)" }
         for _, q in ipairs(mobs) do labels[#labels + 1] = q.label end
-        UI.dropdown(page, "Quest", "Target mob (Auto = by your level)", labels, function(sel)
+        UI.dropdown(page, "เควสต์", "ม็อบเป้าหมาย (อัตโนมัติตามเลเวล)", labels, function(sel)
             if sel == "Auto (by level)" then M.selected = nil
             else for _, q in ipairs(mobs) do if q.label == sel then M.selected = q; break end end end
             M._curKey = nil
         end)
-        UI.slider(page, "Height offset", "Studs above the mob", 0, 40, M.config.heightOffset, function(v) M.config.heightOffset = v end)
-        UI.toggle(page, "Bring mob", "Stack mobs on one spot under you", false, function(s) M.config.bring = s end)
+        UI.slider(page, "ระยะยกตัว", "จำนวน Studs เหนือม็อบ", 0, 40, M.config.heightOffset, function(v) M.config.heightOffset = v end)
+        UI.toggle(page, "รวมม็อบ", "รวมม็อบไว้จุดเดียวใต้ตัวคุณ", false, function(s) M.config.bring = s end)
 
-        UI.toggle(page, "Auto attack (mobs)", "Attack the nearest mob (standalone)", false, function(s)
+        UI.toggle(page, "โจมตีม็อบอัตโนมัติ", "โจมตีม็อบใกล้สุดโดยไม่ต้องเปิดฟาร์ม", false, function(s)
             if combat then combat.setMobAuto(s) end
         end)
-        UI.slider(page, "Attack range", "Mob detection radius", 1, 300, combat and combat.config.range or 120, function(v)
+        UI.slider(page, "ระยะโจมตี", "รัศมีตรวจจับม็อบ", 1, 300, combat and combat.config.range or 120, function(v)
             if combat then combat.config.range = v end
         end)
 
-        UI.dropdown(page, "Auto equip", "Weapon to equip while farming", { "Melee", "Sword", "Gun", "Fruit" }, function(s) M.config.equipType = s end)
-        UI.toggle(page, "Auto equip on", "Equip the chosen weapon to farm with", false, function(s) M.config.equip = s end)
+        UI.dropdown(page, "ถืออาวุธอัตโนมัติ", "อาวุธที่ใช้ระหว่างฟาร์ม", { "Melee", "Sword", "Gun", "Fruit" }, function(s) M.config.equipType = s end)
+        UI.toggle(page, "ถืออาวุธอัตโนมัติ on", "ถืออาวุธที่เลือกเพื่อฟาร์ม", false, function(s) M.config.equip = s end)
 
-        UI.section(page, "BOSS")
+        UI.section(page, "บอส")
         local bl = {}
         for _, b in ipairs(bosses) do bl[#bl + 1] = ("%s (Lv %d)"):format(b.name, b.level) end
-        UI.dropdown(page, "Boss", "Boss to farm (long respawn)", bl, function(sel)
+        UI.dropdown(page, "บอสเป้าหมาย", "บอสเป้าหมาย to farm (long respawn)", bl, function(sel)
             for _, b in ipairs(bosses) do if ("%s (Lv %d)"):format(b.name, b.level) == sel then M.selectedBoss = b; break end end
         end)
-        UI.toggle(page, "Farm Boss", "Go to the boss and kill it on respawn", false, function(s) M.setBossFarm(s) end)
+        UI.toggle(page, "Farm บอสเป้าหมาย", "ไปหาบอสและกำจัดเมื่อเกิดใหม่", false, function(s) M.setBossFarm(s) end)
         if saber then
-            UI.toggle(page, "Auto Saber", "Farm the Saber Expert to unlock the Saber", false, function(s)
+            UI.toggle(page, "Saber อัตโนมัติ", "ฟาร์ม Saber Expert เพื่อปลดล็อก Saber", false, function(s)
                 if s then for _, b in ipairs(bosses) do if b.name == "Saber Expert" then M.selectedBoss = b; break end end end
                 M.setBossFarm(s)
             end)
         end
 
         if materials then
-            UI.section(page, "MATERIALS")
+            UI.section(page, "วัสดุ")
             local mlabels = {}
             for _, m in ipairs(materials) do mlabels[#mlabels + 1] = m.mat .. "  (" .. m.mob .. ")" end
-            UI.dropdown(page, "Material", "Material to farm (its source mob)", mlabels, function(sel)
+            UI.dropdown(page, "วัสดุ", "วัสดุ to farm (its source mob)", mlabels, function(sel)
                 for _, m in ipairs(materials) do if (m.mat .. "  (" .. m.mob .. ")") == sel then M._matMob = m.mob; break end end
             end)
-            UI.toggle(page, "Material Farm", "Farm the source mob of the selected material", false, function(s) M.setMaterialFarm(s) end)
+            UI.toggle(page, "ฟาร์มวัสดุ", "ฟาร์มม็อบต้นทางของวัสดุที่เลือก", false, function(s) M.setMaterialFarm(s) end)
         end
 
-        UI.section(page, "STATS")
-        UI.dropdown(page, "Stat", "Stat to level up", M.stats, function(s) M.config.stat = s end)
-        UI.slider(page, "Amount", "Points per add", 1, 100, M.config.statAmount, function(v) M.config.statAmount = v end)
-        UI.toggle(page, "Auto add points", "Spend points continuously", false, function(s) M.setStatAuto(s) end)
+        UI.section(page, "ค่าสถานะ")
+        UI.dropdown(page, "ค่าสถานะ", "ค่าสถานะ to level up", M.stats, function(s) M.config.stat = s end)
+        UI.slider(page, "จำนวน", "แต้มต่อครั้ง", 1, 100, M.config.statAmount, function(v) M.config.statAmount = v end)
+        UI.toggle(page, "เพิ่มแต้มอัตโนมัติ", "ใช้แต้มอย่างต่อเนื่อง", false, function(s) M.setStatAuto(s) end)
     end
 
     buildFarm(UI.page("Farm"), M.sea1, M.bosses, true, nil)
