@@ -17,6 +17,7 @@ M.config = {
     keys = { Z = true, X = true, C = false, V = false, F = false },
     followDist = 6, attack1v1 = false,
     spectate = false, aim = false,
+    aimWeapons = { Melee = true, Gun = true, Sword = true, Fruit = true },
 }
 M.lastHitId = nil
 M._combo, M._hooked = 0, false
@@ -193,6 +194,27 @@ function M.aimTarget()
         end
     end
     return player or mob
+end
+
+-- Detect the equipped weapon category from the game's exposed ToolTip/attributes.
+local function equippedWeaponKind()
+    local ch = LP.Character
+    local tool = ch and ch:FindFirstChildOfClass("Tool")
+    if not tool then return nil end
+    local attr = tostring(tool:GetAttribute("WeaponType") or tool:GetAttribute("Type") or ""):lower()
+    local tip = tostring(tool.ToolTip or ""):lower()
+    local name = tostring(tool.Name or ""):lower()
+    local text = attr .. " " .. tip .. " " .. name
+    if attr:find("gun", 1, true) or tip:find("gun", 1, true) or tip:find("firearm", 1, true) then return "Gun" end
+    if attr:find("sword", 1, true) or tip:find("sword", 1, true) or tip:find("blade", 1, true) then return "Sword" end
+    if attr:find("fruit", 1, true) or tip:find("fruit", 1, true) or text:find("devil", 1, true) then return "Fruit" end
+    if attr:find("melee", 1, true) or tip:find("melee", 1, true) or tip:find("fighting", 1, true) then return "Melee" end
+    return nil
+end
+
+function M.aimWeaponAllowed()
+    local kind = equippedWeaponKind()
+    return kind == nil or M.config.aimWeapons[kind] == true
 end
 
 function M.attackOnce(enemy)
@@ -444,7 +466,7 @@ function M.init(Core, UI)
     Core.track(RunService.RenderStepped:Connect(function()
         local cam = workspace.CurrentCamera
         if not cam then return end
-        if M.config.aim then
+        if M.config.aim and M.aimWeaponAllowed() then
             local ch = M.aimTarget()
             local ph = ch and (ch:FindFirstChild("Head") or ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
             if ph then
@@ -480,6 +502,11 @@ function M.init(Core, UI)
     end)
     UI.slider(page, "ระยะเล็ง", "ระยะไกลสุดของเป้าหมาย", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
     UI.slider(page, "ความนุ่มนวล", "ค่ายิ่งต่ำ กล้องยิ่งหมุนช้า", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
+    UI.section(page, "ประเภทอาวุธที่ให้ Aimbot ล็อก")
+    UI.toggle(page, "ล็อกตอนใช้หมัด", "ให้ Aimbot ทำงานเมื่อใช้หมัด", M.config.aimWeapons.Melee, function(s) M.config.aimWeapons.Melee = s end)
+    UI.toggle(page, "ล็อกตอนใช้ปืน", "ให้ Aimbot ทำงานเมื่อใช้ปืน", M.config.aimWeapons.Gun, function(s) M.config.aimWeapons.Gun = s end)
+    UI.toggle(page, "ล็อกตอนใช้ดาบ", "ให้ Aimbot ทำงานเมื่อใช้ดาบ", M.config.aimWeapons.Sword, function(s) M.config.aimWeapons.Sword = s end)
+    UI.toggle(page, "ล็อกตอนใช้ผลไม้", "ให้ Aimbot ทำงานเมื่อใช้ผลไม้", M.config.aimWeapons.Fruit, function(s) M.config.aimWeapons.Fruit = s end)
 
     UI.section(page, "ใช้สกิลอัตโนมัติ")
     UI.toggle(page, "ใช้สกิลอัตโนมัติ", "กดปุ่มสกิลให้อัตโนมัติ", false, function(s) M.setAutoClick(s) end)
